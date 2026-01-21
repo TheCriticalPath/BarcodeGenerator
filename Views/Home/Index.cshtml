@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Barcode Generator";
+}
+
+@model string
+<div>
+    <h2>Generate Barcode</h2>
+    <form method="post">
+        <table>
+            <tr>
+                <td>
+                    <label for="data">Enter Data:</label>
+                </td>
+                <td><input type="text" id="data" name="data" /></td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="description">Enter Description:</label>
+                </td>
+                <td><input type="text" id="description" name="description" /></td>
+            </tr>
+        </table>
+        <button type="submit">Generate</button>
+
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model))
+    {
+        <div>
+            <h3>Generated Barcode:</h3>
+            <img src="@Url.Action("DisplayBarcode", new { data = Model })" alt="Barcode" />
+        </div>
+    }
+</div>
